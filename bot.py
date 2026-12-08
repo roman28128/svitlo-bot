@@ -149,7 +149,7 @@ def background_monitor():
                         f"🚨 **СВІТЛО ЗНИКЛО!** ({now_str()})\n"
                         f"⏱ Працювало: **{duration_text}**"
                     )
-                bot.send_message(ALLOWED_USER_ID, msg, parse_mode="Markdown")
+                bot.send_message(ALLOWED_USER_ID, msg)
 
         except Exception as e:
             print(f"[{now_str()}] Помилка циклу: {e}")
@@ -202,7 +202,7 @@ def cmd_recent_events(message):
     text = "📜 **Останні 10 подій живлення:**\n\n"
     for row in last_10:
         text += f"• `{row[0]}` — **{row[1]}** ({row[2]})\n"
-    bot.send_message(message.chat.id, text, parse_mode="Markdown")
+    bot.send_message(message.chat.id, text)
 
 @bot.message_handler(func=lambda m: m.text == "📥 Завантажити всю історію")
 def cmd_download_history(message):
